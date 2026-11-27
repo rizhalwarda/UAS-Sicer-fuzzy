@@ -23,6 +23,7 @@ django.setup()
 from django.http import HttpResponse, JsonResponse
 from django.urls import path
 from django.views.decorators.csrf import csrf_exempt
+from django.core.wsgi import get_wsgi_application
 
 from fuzzy_core import proses_fuzzy
 
@@ -466,6 +467,10 @@ urlpatterns = [
     path("estimasi/", hitung_estimasi_json),
     path("", tampilkan_halaman),
 ]
+
+
+# Vercel membutuhkan objek WSGI tingkat atas bernama `application`.
+application = get_wsgi_application()
 
 
 if __name__ == "__main__":
