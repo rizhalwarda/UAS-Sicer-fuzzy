@@ -1,2 +1,8 @@
+[project]
+name = "uas-fuzzy-ranita"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["Django>=5.0,<6.0"]
+
 [tool.vercel]
 entrypoint = "app:application"
